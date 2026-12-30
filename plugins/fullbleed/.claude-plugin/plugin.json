@@ -1,0 +1,19 @@
+{
+  "name": "fullbleed",
+  "version": "0.1.0",
+  "description": "Generate PDFs locally from HTML and CSS, Markdown, or editable invoice data. Inspect the output and keep the source files.",
+  "author": {
+    "name": "Fullbleed Engine",
+    "url": "https://fullbleed.dev"
+  },
+  "homepage": "https://docs.fullbleed.dev/guides/ai-agents/",
+  "repository": "https://github.com/fullbleed-engine/fullbleed-manifest",
+  "license": "MIT",
+  "keywords": [
+    "pdf",
+    "html",
+    "markdown",
+    "invoice",
+    "print"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML to PDF"
+  short_description: "Make a local PDF and preview from HTML and CSS"
+  default_prompt: "Use $html-to-pdf to turn my HTML into a PDF and check the rendered pages."

@@ -1,5 +1,9 @@
 # Fullbleed project templates
 
+**Using Codex or Claude Code?** [Install the Fullbleed PDF plugin](plugins/fullbleed/README.md)
+to print HTML, Markdown or an editable invoice with the stable releases.
+The plugin is independent of the experimental component templates below.
+
 Create an editable PDF project with Fullbleed's existing CLI. Downloads are
 verified against the registry's SHA-256 hashes before extraction. The source
 archives below are pinned to a documentation commit or an engine release and
@@ -87,6 +91,21 @@ The former `i9-stamped-vdp` entry referenced an unavailable release archive
 Its original metadata is retained in [legacy/i9-stamped-vdp.json](legacy/i9-stamped-vdp.json).
 
 ## Verification and updates
+
+To verify the [agent plugin](plugins/fullbleed/README.md) separately, use
+Python 3.11 in a virtual environment with Node.js 22 and npm on your PATH.
+
+```sh
+python -m pip install uv==0.12.8 pypdf==6.19.0
+python tools/verify_plugin.py
+```
+
+This renders the three examples, checks PDF text and invoice arithmetic,
+tests invalid inputs and writes previews, PDFs, a plugin ZIP and hashes to
+`output/agent-plugin/`. Pass `--plugin-dir PATH` to verify an installed copy
+against this checkout. No agent account is needed.
+
+### Template registry
 
 CI exercises the published stable `2.5.34` and alpha `2.6.0a9` CLI installers on
 Windows and Linux with Python 3.10 and 3.14. It checks listing, search, version

@@ -1,0 +1,16 @@
+{
+  "name": "fullbleed-engine",
+  "owner": {
+    "name": "Fullbleed Engine"
+  },
+  "plugins": [
+    {
+      "name": "fullbleed",
+      "source": "./plugins/fullbleed",
+      "description": "Generate PDFs locally from HTML and CSS, Markdown, or editable invoice data. Inspect the output and keep the source files."
+    }
+  ],
+  "metadata": {
+    "description": "Local PDF workflows and editable print examples from Fullbleed."
+  }
+}
