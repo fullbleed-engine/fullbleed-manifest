@@ -40,3 +40,28 @@ jobs:
             output/verification/evidence
             output/verification/alpha/component-showcase/output
           if-no-files-found: error
+
+  agent-plugin:
+    name: Agent plugin (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install verification tools
+        run: python -m pip install uv==0.12.8 pypdf==6.19.0
+      - name: Render HTML, Markdown and an edited invoice
+        run: python tools/verify_plugin.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fullbleed-agent-plugin-${{ matrix.os }}
+          path: output/agent-plugin
+          if-no-files-found: error

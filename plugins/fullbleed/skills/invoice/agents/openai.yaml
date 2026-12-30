@@ -1,0 +1,4 @@
+interface:
+  display_name: "Editable invoice"
+  short_description: "Build an invoice PDF from structured line items"
+  default_prompt: "Use $invoice to create an editable invoice and check the totals."

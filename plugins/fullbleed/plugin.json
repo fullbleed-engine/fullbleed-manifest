@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fullbleed",
+  "version": "0.1.0",
+  "description": "Generate PDFs locally from HTML and CSS, Markdown, or editable invoice data. Inspect the output and keep the source files.",
+  "author": {
+    "name": "Fullbleed Engine",
+    "url": "https://fullbleed.dev"
+  },
+  "homepage": "https://docs.fullbleed.dev/guides/ai-agents/",
+  "repository": "https://github.com/fullbleed-engine/fullbleed-manifest",
+  "license": "MIT",
+  "keywords": [
+    "pdf",
+    "html",
+    "markdown",
+    "invoice",
+    "print"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fullbleed PDF",
+        "shortDescription": "Print HTML, Markdown and invoices locally",
+        "longDescription": "Generate PDFs locally from HTML and CSS, Markdown, or editable invoice data. Inspect the output and keep the source files.",
+        "developerName": "Fullbleed Engine",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://fullbleed.dev",
+        "defaultPrompt": [
+          "Render my HTML to PDF and check the preview.",
+          "Turn my Markdown notes into a PDF.",
+          "Make an editable invoice and verify the total."
+        ],
+        "brandColor": "#204BD6",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      }
+    }
+  }
+}

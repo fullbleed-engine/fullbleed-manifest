@@ -1,0 +1,79 @@
+@page {
+  size: A4;
+  margin: 17mm 18mm;
+}
+
+body {
+  margin: 0;
+  color: #112445;
+  font: 11pt/1.45 Inter, sans-serif;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.label {
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 1pt;
+  text-transform: uppercase;
+}
+
+header {
+  border-top: 5pt solid #112445;
+  padding-top: 10pt;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+h1 {
+  font-size: 64pt;
+  line-height: 1.1;
+  letter-spacing: -3pt;
+  margin: 26pt 0 8pt;
+}
+
+.intro {
+  font-size: 13pt;
+  margin-bottom: 22pt;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 185pt;
+}
+
+h2 {
+  padding: 27pt 0 10pt;
+  color: #157877;
+  border-bottom: 2pt solid #112445;
+}
+
+.stop {
+  padding: 15pt 0;
+  border-bottom: 1pt solid #c8d9d9;
+  break-inside: avoid;
+}
+
+time {
+  width: 15%;
+  font-weight: 700;
+  color: #263995;
+}
+
+h3 {
+  width: 28%;
+  font-size: 12pt;
+}
+
+.stop p { width: 55%; }
+
+footer {
+  margin-top: 28pt;
+  background: #e0f5ec;
+  padding: 13pt;
+}

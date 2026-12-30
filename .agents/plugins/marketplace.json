@@ -1,0 +1,20 @@
+{
+  "name": "fullbleed-engine",
+  "interface": {
+    "displayName": "Fullbleed Engine"
+  },
+  "plugins": [
+    {
+      "name": "fullbleed",
+      "source": {
+        "source": "local",
+        "path": "./plugins/fullbleed"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
