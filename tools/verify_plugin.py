@@ -88,7 +88,8 @@ def check_package(plugin):
     require(paths == actual, f"Unexpected package contents {sorted(paths ^ actual)}")
     for name in paths:
         file = plugin / name
-        require(file.resolve() == file and file.read_bytes() == (PACKAGE / name).read_bytes(), name)
+        require(file.resolve() == file, f"Unexpected link inside plugin at {name}")
+        require(file.read_bytes() == (PACKAGE / name).read_bytes(), f"Different contents in {name}")
     return common["version"], sorted(paths)
 
 
@@ -171,7 +172,9 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     archive = args.out / f"fullbleed-plugin-{version}.zip"
     with tempfile.TemporaryDirectory(prefix="print samples ") as temp:
-        folder = Path(temp)
+        # Windows may supply an 8.3 alias for TEMP. Compare descendants of the
+        # canonical root so that an alias cannot look like a link in the package.
+        folder = Path(temp).resolve(strict=True)
         artifact_paths = exercise(plugin, folder)
         for artifact in artifact_paths:
             shutil.copyfile(artifact, args.out / artifact.name)
